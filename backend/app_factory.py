@@ -5,7 +5,7 @@ import os
 import sqlite3
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Literal, Optional
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -278,7 +278,7 @@ def create_app(deps: Optional[Dependencies] = None) -> FastAPI:
 
     @app.get("/report/weekly", response_class=HTMLResponse)
     def get_weekly_report(
-        scope: str = Query(default="last", enum=["last", "current"], description="Woche auswählen")
+        scope: Literal["last", "current"] = Query(default="last", description="Woche auswählen")
     ) -> HTMLResponse:
         """Gibt den Wochen-Report als HTML zurück."""
         try:
